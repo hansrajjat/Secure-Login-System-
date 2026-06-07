@@ -8,6 +8,12 @@ import qrcode
 import io
 import base64
 from datetime import datetime, timedelta
+from urllib.parse import urlparse, urljoin
+
+def is_safe_url(target):
+    ref_url = urlparse(request.host_url)
+    test_url = urlparse(urljoin(request.host_url, target))
+    return test_url.scheme in ('http', 'https') and ref_url.netloc == test_url.netloc
 
 @current_app.route('/')
 def home():
@@ -55,7 +61,9 @@ def login():
             db.session.commit()
             login_user(user, remember=form.remember.data)
             next_page = request.args.get('next')
-            return redirect(next_page) if next_page else redirect(url_for('dashboard'))
+            if not next_page or not is_safe_url(next_page):
+                return redirect(url_for('dashboard'))
+            return redirect(next_page)
         else:
             if user:
                 user.failed_login_attempts += 1
@@ -92,7 +100,9 @@ def verify_2fa():
             login_user(user)
             flash('Login successful!', 'success')
             next_page = request.args.get('next')
-            return redirect(next_page) if next_page else redirect(url_for('dashboard'))
+            if not next_page or not is_safe_url(next_page):
+                return redirect(url_for('dashboard'))
+            return redirect(next_page)
         else:
             flash('Invalid 2FA token. Please try again.', 'danger')
             
