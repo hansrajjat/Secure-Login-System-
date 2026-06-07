@@ -2,7 +2,7 @@
 
 A production-ready, highly secure user authentication system built with Python and Flask. This project offers a beautiful, modern glassmorphism UI while maintaining strict security standards under the hood.
 
-![Home Page Screenshot](https://ui-avatars.com/api/?name=Secure+Auth&background=0f172a&color=3b82f6&size=128)
+![Dashboard Screenshot](screenshot.png)
 
 ## 🌟 Features
 
@@ -83,4 +83,4 @@ Contributions, issues, and feature requests are welcome! Feel free to check the 
 
 ---
 
-**Developed by Hansraj Jat**
+Developed by **Hansraj Jat**
