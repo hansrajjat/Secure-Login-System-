@@ -2,8 +2,6 @@
 
 A production-ready, highly secure user authentication system built with Python and Flask. This project offers a beautiful, modern glassmorphism UI while maintaining strict security standards under the hood.
 
-![Dashboard Screenshot](screenshot.png)
-
 ## 🌟 Features
 
 - **Modern UI/UX**: Built with Bootstrap 5 and custom CSS for a stunning glassmorphism dark theme.
